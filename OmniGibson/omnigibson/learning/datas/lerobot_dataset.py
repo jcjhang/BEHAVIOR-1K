@@ -147,10 +147,13 @@ class BehaviorLeRobotDataset(LeRobotDataset):
             cameras=cameras,
         )
         # overwrite episode based on task
-        all_episodes = load_jsonlines(self.root / EPISODES_PATH)
+        # all_episodes = load_jsonlines(self.root / EPISODES_PATH)
+        all_episodes = load_jsonlines(self.root / "meta/episodes_split0.jsonl")    # Frank
         # get the episodes grouped by task
         epi_by_task = defaultdict(list)
         for item in all_episodes:
+            if item["split"] != "train":    # Frank
+                continue
             if item["episode_index"] // 1e4 in self.meta.tasks:
                 epi_by_task[item["episode_index"] // 1e4].append(item["episode_index"])
         # sort and cherrypick episodes within each task
